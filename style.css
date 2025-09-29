@@ -1,0 +1,271 @@
+/* 기본 스타일 초기화 및 설정 */
+body {
+  font-family: "Malgun Gothic", sans-serif;
+  background-color: #f4f7f6;
+  margin: 0;
+  padding: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+.app-container {
+  width: 100%;
+  max-width: 1000px;
+}
+header {
+  background-color: #ffffff;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  margin-bottom: 20px;
+  text-align: center;
+}
+h1 {
+  margin-top: 0;
+  color: #333;
+}
+.input-section {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+#customer-name-input {
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 16px;
+  width: 250px;
+}
+#add-customer-btn {
+  padding: 10px 15px;
+  border: none;
+  background-color: #28a745;
+  color: white;
+  border-radius: 4px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+#add-customer-btn:hover {
+  background-color: #218838;
+}
+
+#timers-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 20px;
+}
+.timer-card {
+  background-color: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  padding: 20px;
+  text-align: center;
+  border-top: 5px solid #28a745;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+/* 삭제 버튼 스타일 */
+.delete-customer-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: #e74c3c;
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 24px;
+  height: 24px;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  line-height: 24px;
+  padding: 0;
+}
+.delete-customer-btn:hover {
+  background: #c0392b;
+}
+
+/* 카드 내부 섹션 스타일 */
+.main-info {
+  flex-grow: 1;
+}
+.timer-card h3 {
+  margin-top: 0;
+  font-size: 20px;
+  color: #333;
+}
+.time-display {
+  font-family: "Courier New", Courier, monospace;
+  font-size: 48px;
+  color: #333;
+  margin: 10px 0;
+}
+.fee-display {
+  font-size: 18px;
+  color: #555;
+  margin-bottom: 20px;
+}
+
+/* 부가 기능 영역 */
+.extra-controls {
+  padding-bottom: 15px;
+  margin-bottom: 15px;
+  border-bottom: 1px solid #eee;
+}
+.extra-controls.hidden {
+  display: none;
+}
+.extra-controls h4 {
+  margin: 15px 0 10px 0;
+  color: #666;
+  font-weight: normal;
+  border-bottom: 1px solid #eee;
+  padding-bottom: 5px;
+}
+.extra-controls h4:first-child {
+  margin-top: 0;
+}
+.control-section {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+}
+.time-modification {
+  flex-wrap: wrap;
+}
+.minutes-input,
+.seconds-input {
+  width: 60px;
+  text-align: center;
+  padding: 5px;
+}
+.time-buttons {
+  display: flex;
+  gap: 5px;
+  margin-left: 5px;
+}
+.add-time-btn,
+.subtract-time-btn {
+  padding: 5px 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.session-control {
+  margin-top: 10px;
+}
+.session-btn {
+  width: 30px;
+  padding: 5px;
+}
+
+/* 완료 기록 스타일 */
+.session-log {
+  text-align: left;
+  margin-bottom: 20px;
+}
+.session-log h4 {
+  margin: 0 0 10px 0;
+  color: #666;
+  font-weight: normal;
+  border-bottom: 1px solid #eee;
+  padding-bottom: 5px;
+}
+.log-entries {
+  max-height: 100px;
+  overflow-y: auto;
+  background-color: #f8f9fa;
+  border: 1px solid #eee;
+  border-radius: 4px;
+  padding: 10px;
+  font-size: 14px;
+}
+.log-entry {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 5px;
+}
+.log-entry:last-child {
+  margin-bottom: 0;
+}
+.log-entry span {
+  flex-grow: 1;
+}
+.delete-log-btn {
+  background: #dc3545;
+  color: white;
+  border: none;
+  border-radius: 3px;
+  cursor: pointer;
+  font-size: 12px;
+  padding: 2px 6px;
+  margin-left: 10px;
+}
+
+/* ★★★ 새로운 기능: 부가 기능이 닫혀있을 때 기록 삭제 버튼 숨기기 ★★★ */
+.extra-controls.hidden ~ .session-log .delete-log-btn {
+  display: none;
+}
+
+/* 총 누적 요금 스타일 */
+.total-fee-log {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid #ddd;
+  text-align: right;
+  font-size: 16px;
+}
+.total-fee-amount {
+  font-weight: bold;
+  color: #28a745;
+}
+
+/* 메인 버튼 그룹 */
+.button-group {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+.button-group button {
+  flex-grow: 1;
+  padding: 12px;
+  border: none;
+  border-radius: 4px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+.start-stop-btn {
+  background-color: #28a745;
+  color: white;
+}
+.start-stop-btn.running {
+  background-color: #ffc107;
+  color: #333;
+}
+.reset-btn {
+  background-color: #6c757d;
+  color: white;
+}
+
+/* 하단 컨트롤 */
+.bottom-controls {
+  display: flex;
+  justify-content: center;
+  padding-top: 15px;
+  border-top: 1px solid #eee;
+}
+.toggle-controls-btn {
+  background: none;
+  border: 1px solid #ccc;
+  padding: 6px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+}

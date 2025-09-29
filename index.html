@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>바트 마장 타이머</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="app-container">
+      <header>
+        <h1>바트 마장 타이머</h1>
+        <div class="input-section">
+          <input
+            type="text"
+            id="customer-name-input"
+            placeholder="손님 이름을 입력하세요"
+          />
+          <button id="add-customer-btn">확인</button>
+        </div>
+      </header>
+
+      <main id="timers-container"></main>
+    </div>
+
+    <template id="timer-card-template">
+      <div class="timer-card">
+        <button class="delete-customer-btn">X</button>
+
+        <div class="main-info">
+          <h3><span class="customer-name">손님 이름</span> 님</h3>
+          <p class="time-display">00:00</p>
+          <p class="fee-display">요금: 0원</p>
+        </div>
+
+        <div class="session-log">
+          <h4>완료 기록</h4>
+          <div class="log-entries"></div>
+          <div class="total-fee-log">
+            <strong>총누적 요금:</strong>
+            <span class="total-fee-amount">0원</span>
+          </div>
+        </div>
+
+        <div class="extra-controls hidden">
+          <h4>부가 기능</h4>
+          <div class="control-section time-modification">
+            <input type="number" class="minutes-input" placeholder="분" />
+            <input type="number" class="seconds-input" placeholder="초" />
+            <div class="time-buttons">
+              <button class="add-time-btn">추가</button>
+              <button class="subtract-time-btn">빼기</button>
+            </div>
+          </div>
+          <div class="control-section session-control">
+            <button class="session-btn session-minus-btn">-</button>
+            <span><span class="session-count">1</span> 판</span>
+            <button class="session-btn session-plus-btn">+</button>
+          </div>
+        </div>
+
+        <div class="button-group">
+          <button class="start-stop-btn">시작</button>
+          <button class="reset-btn">초기화 (다음 판)</button>
+        </div>
+
+        <div class="bottom-controls">
+          <button class="toggle-controls-btn">부가 기능 열기</button>
+        </div>
+      </div>
+    </template>
+
+    <script src="script.js"></script>
+  </body>
+</html>
