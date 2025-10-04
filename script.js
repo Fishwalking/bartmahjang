@@ -29,7 +29,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     customerTimers[name] = {
       elapsedSeconds: 0,
-      totalFee: 0,
       sessionCount: 1,
       log: [],
       isRunning: false,
@@ -64,6 +63,7 @@ document.addEventListener("DOMContentLoaded", () => {
       .addEventListener("click", () => toggleExtraControls(name));
 
     nameInput.value = "";
+    recalculateAndUpdate(name);
   }
 
   function deleteCustomer(name) {
@@ -75,32 +75,48 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
+  // ★★★ 기능 수정: 이용가치 계산 로직 변경
   function recalculateAndUpdate(name) {
     const timer = customerTimers[name];
-    const fiveMinuteBlocks = Math.floor(timer.elapsedSeconds / 300);
-    timer.totalFee = fiveMinuteBlocks * 400;
+
+    let usageValue = 0;
+    if (timer.elapsedSeconds > 0) {
+      // 경과 시간을 300초(5분)로 나누어 올림 처리 (1초라도 지나면 1블록으로 계산)
+      const blocks = Math.ceil(timer.elapsedSeconds / 300);
+      const rawValue = blocks * 400;
+      // 이용가치는 최대 4,000원을 넘지 않음
+      usageValue = Math.min(rawValue, 4000);
+    }
+
+    const baseFee = 4000;
+    const difference = baseFee - usageValue;
+
     const mins = Math.floor(timer.elapsedSeconds / 60)
       .toString()
       .padStart(2, "0");
     const secs = (timer.elapsedSeconds % 60).toString().padStart(2, "0");
-
     timer.element.querySelector(
       ".time-display"
     ).textContent = `${mins}:${secs}`;
     timer.element.querySelector(
-      ".fee-display"
-    ).textContent = `요금: ${timer.totalFee.toLocaleString()}원`;
-    timer.element.querySelector(".session-count").textContent =
-      timer.sessionCount;
+      ".usage-value"
+    ).textContent = `${usageValue.toLocaleString()}원`;
+    timer.element.querySelector(
+      ".fee-difference"
+    ).textContent = `${difference.toLocaleString()}원`;
 
     const loggedFee = timer.log.reduce(
       (sum, currentLog) => sum + currentLog.fee,
       0
     );
-    const totalAccumulatedFee = loggedFee + timer.totalFee;
+    const currentSessionFee = timer.elapsedSeconds > 0 ? baseFee : 0;
+    const totalAccumulatedFee = loggedFee + currentSessionFee;
+
     timer.element.querySelector(
       ".total-fee-amount"
     ).textContent = `${totalAccumulatedFee.toLocaleString()}원`;
+    timer.element.querySelector(".session-count").textContent =
+      timer.sessionCount;
   }
 
   function updateLogDisplay(name) {
@@ -148,17 +164,13 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  // ★★★ 기능 수정: 최대 시간 도달 시 동작 변경
   function updateTimer(name) {
     const timer = customerTimers[name];
-
-    // 50분(3000초)이 되면 자동으로 기록하고 리셋
     if (timer.elapsedSeconds >= 3000) {
-      if (timer.isRunning) toggleTimer(name); // 타이머 정지
-      resetTimer(name); // 기록 및 리셋 실행
-      return; // updateTimer 함수 종료
+      if (timer.isRunning) toggleTimer(name);
+      resetTimer(name);
+      return;
     }
-
     timer.elapsedSeconds++;
     recalculateAndUpdate(name);
   }
@@ -170,11 +182,21 @@ document.addEventListener("DOMContentLoaded", () => {
     if (timer.elapsedSeconds > 0) {
       const mins = Math.floor(timer.elapsedSeconds / 60);
       const secs = timer.elapsedSeconds % 60;
+
+      // ★★★ 기능 수정: 기록 시점의 차액도 새로운 로직으로 계산
+      let usageValue = 0;
+      if (timer.elapsedSeconds > 0) {
+        const blocks = Math.ceil(timer.elapsedSeconds / 300);
+        const rawValue = blocks * 400;
+        usageValue = Math.min(rawValue, 4000);
+      }
+      const difference = 4000 - usageValue;
+
       const logEntry = {
         text: `${
           timer.sessionCount
-        }판: ${mins}분 ${secs}초 (요금: ${timer.totalFee.toLocaleString()}원)`,
-        fee: timer.totalFee,
+        }판: ${mins}분 ${secs}초 (남은 차액: ${difference.toLocaleString()}원)`,
+        fee: 4000,
       };
       timer.log.push(logEntry);
       updateLogDisplay(name);
@@ -187,7 +209,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const startStopBtn = timer.element.querySelector(".start-stop-btn");
     startStopBtn.textContent = "시작";
     startStopBtn.classList.remove("running");
-    startStopBtn.disabled = false; // 버튼 활성화 보장
+    startStopBtn.disabled = false;
   }
 
   function modifyTime(name, operation) {
@@ -234,6 +256,6 @@ document.addEventListener("DOMContentLoaded", () => {
     const controls = timer.element.querySelector(".extra-controls");
     const toggleBtn = timer.element.querySelector(".toggle-controls-btn");
     const isHidden = controls.classList.toggle("hidden");
-    toggleBtn.textContent = isHidden ? "부가 기능 열기" : "부가 기능 닫기";
+    toggleBtn.textContent = isHidden ? "부가 기능" : "부가 기능 닫기";
   }
 });

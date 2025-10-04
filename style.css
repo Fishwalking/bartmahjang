@@ -103,10 +103,30 @@ h1 {
   color: #333;
   margin: 10px 0;
 }
-.fee-display {
-  font-size: 18px;
-  color: #555;
+/* 요금 상세 표시 스타일 */
+.fee-details {
+  background-color: #f8f9fa;
+  border: 1px solid #eee;
+  border-radius: 4px;
+  padding: 10px 15px;
   margin-bottom: 20px;
+  text-align: left;
+}
+.fee-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 4px 0;
+  font-size: 14px;
+}
+.fee-row.difference {
+  font-weight: bold;
+  color: #007bff;
+  margin-top: 4px;
+  border-top: 1px solid #ddd;
+  padding-top: 8px;
+}
+.fee-row span:last-child {
+  font-weight: bold;
 }
 
 /* 부가 기능 영역 */
@@ -207,8 +227,6 @@ h1 {
   padding: 2px 6px;
   margin-left: 10px;
 }
-
-/* ★★★ 새로운 기능: 부가 기능이 닫혀있을 때 기록 삭제 버튼 숨기기 ★★★ */
 .extra-controls.hidden ~ .session-log .delete-log-btn {
   display: none;
 }

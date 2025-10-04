@@ -3,20 +3,20 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>바트 마장 타이머</title>
+    <title>가게 이용시간 타이머 (요금 수정)</title>
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
     <div class="app-container">
       <header>
-        <h1>바트 마장 타이머</h1>
+        <h1>가게 이용시간 타이머</h1>
         <div class="input-section">
           <input
             type="text"
             id="customer-name-input"
             placeholder="손님 이름을 입력하세요"
           />
-          <button id="add-customer-btn">확인</button>
+          <button id="add-customer-btn">확인 (타이머 생성)</button>
         </div>
       </header>
 
@@ -30,7 +30,20 @@
         <div class="main-info">
           <h3><span class="customer-name">손님 이름</span> 님</h3>
           <p class="time-display">00:00</p>
-          <p class="fee-display">요금: 0원</p>
+          <div class="fee-details">
+            <div class="fee-row">
+              <span>기본요금</span>
+              <span class="base-fee">4,000원</span>
+            </div>
+            <div class="fee-row">
+              <span>이용가치 (5분당 400원)</span>
+              <span class="usage-value">0원</span>
+            </div>
+            <div class="fee-row difference">
+              <span>차액</span>
+              <span class="fee-difference">4,000원</span>
+            </div>
+          </div>
         </div>
 
         <div class="session-log">
@@ -61,11 +74,11 @@
 
         <div class="button-group">
           <button class="start-stop-btn">시작</button>
-          <button class="reset-btn">초기화 (다음 판)</button>
+          <button class="reset-btn">정산 및 다음 판</button>
         </div>
 
         <div class="bottom-controls">
-          <button class="toggle-controls-btn">부가 기능 열기</button>
+          <button class="toggle-controls-btn">부가 기능</button>
         </div>
       </div>
     </template>
